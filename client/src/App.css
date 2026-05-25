@@ -1,0 +1,53 @@
+.agent-view {
+  min-height: 100vh;
+  padding: 40px 32px 96px;
+  max-width: 1199px;
+  margin: 0 auto;
+}
+
+.back-btn {
+  background: var(--surface-1);
+  color: var(--ink);
+  border: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.14px;
+  padding: 10px 20px;
+  border-radius: var(--rounded-pill);
+  cursor: pointer;
+  margin-bottom: 40px;
+  transition: background 0.2s;
+}
+
+.back-btn:hover {
+  background: var(--surface-2);
+}
+
+.agents-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.phase-row {
+  display: grid;
+  gap: 20px;
+}
+
+.phase-1 {
+  grid-template-columns: 1fr;
+}
+
+.phase-2 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 810px) {
+  .phase-2 {
+    grid-template-columns: 1fr;
+  }
+  .agent-view {
+    padding: 24px 16px 64px;
+  }
+}

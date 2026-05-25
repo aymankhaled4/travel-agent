@@ -1,0 +1,53 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --canvas: #0a0a0a;
+  --surface-1: #141414;
+  --surface-2: #1c1c1c;
+  --ink: #ffffff;
+  --ink-muted: #999999;
+  --accent-blue: #0066ff;
+  --hairline: #2a2a2a;
+
+  --gradient-planner: linear-gradient(135deg, #0066ff 0%, #0044cc 100%);
+  --gradient-flight: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+  --gradient-reviews: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  --gradient-hotel: linear-gradient(135deg, #10b981 0%, #059669 100%);
+
+  --glow-planner: 0 0 40px rgba(0, 102, 255, 0.3);
+  --glow-flight: 0 0 40px rgba(124, 58, 237, 0.3);
+  --glow-reviews: 0 0 40px rgba(245, 158, 11, 0.3);
+  --glow-hotel: 0 0 40px rgba(16, 185, 129, 0.3);
+
+  --rounded-md: 10px;
+  --rounded-xl: 20px;
+  --rounded-xxl: 30px;
+  --rounded-pill: 100px;
+
+  --font-display: "Geist", "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+}
+
+html {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-feature-settings: "cv01", "cv05", "cv09", "cv11", "ss03", "ss07";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--canvas);
+}
+
+#root {
+  min-height: 100vh;
+}

@@ -1,0 +1,227 @@
+/* ─── Agent Card Base ─── */
+.agent-card {
+  background: var(--surface-1);
+  border: 1px solid var(--hairline);
+  border-radius: var(--rounded-xxl);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  animation: slideUp 0.5s ease both;
+}
+
+.agent-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+/* ─── Variant Gradients ─── */
+.agent-card--planner::before {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 102, 255, 0.08) 0%,
+    transparent 60%
+  );
+}
+.agent-card--flight::before {
+  background: linear-gradient(
+    135deg,
+    rgba(124, 58, 237, 0.08) 0%,
+    transparent 60%
+  );
+}
+.agent-card--reviews::before {
+  background: linear-gradient(
+    135deg,
+    rgba(245, 158, 11, 0.08) 0%,
+    transparent 60%
+  );
+}
+.agent-card--hotel::before {
+  background: linear-gradient(
+    135deg,
+    rgba(16, 185, 129, 0.08) 0%,
+    transparent 60%
+  );
+}
+
+/* ─── Loading: Pulse border ─── */
+.agent-card--loading {
+  animation: slideUp 0.5s ease both, pulseBorder 2s ease-in-out infinite;
+}
+
+.agent-card--loading::before {
+  opacity: 1;
+}
+
+.agent-card--planner.agent-card--loading {
+  border-color: rgba(0, 102, 255, 0.4);
+}
+.agent-card--flight.agent-card--loading {
+  border-color: rgba(124, 58, 237, 0.4);
+}
+.agent-card--reviews.agent-card--loading {
+  border-color: rgba(245, 158, 11, 0.4);
+}
+.agent-card--hotel.agent-card--loading {
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+/* ─── Done: Glow + gradient ─── */
+.agent-card--done::before {
+  opacity: 1;
+}
+
+.agent-card--planner.agent-card--done {
+  border-color: rgba(0, 102, 255, 0.25);
+  box-shadow: var(--glow-planner);
+}
+.agent-card--flight.agent-card--done {
+  border-color: rgba(124, 58, 237, 0.25);
+  box-shadow: var(--glow-flight);
+}
+.agent-card--reviews.agent-card--done {
+  border-color: rgba(245, 158, 11, 0.25);
+  box-shadow: var(--glow-reviews);
+}
+.agent-card--hotel.agent-card--done {
+  border-color: rgba(16, 185, 129, 0.25);
+  box-shadow: var(--glow-hotel);
+}
+
+/* ─── Header ─── */
+.agent-card__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.agent-card__icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.agent-card__name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+}
+
+.agent-card__status {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.13px;
+  color: var(--ink-muted);
+  animation: fadeInOut 1.5s ease-in-out infinite;
+}
+
+.agent-card__check {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 700;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  animation: popIn 0.3s ease;
+}
+
+.agent-card--planner .agent-card__check {
+  background: rgba(0, 102, 255, 0.15);
+  color: #4d9aff;
+}
+.agent-card--flight .agent-card__check {
+  background: rgba(124, 58, 237, 0.15);
+  color: #a78bfa;
+}
+.agent-card--reviews .agent-card__check {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+.agent-card--hotel .agent-card__check {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+}
+
+/* ─── Result text ─── */
+.agent-card__result {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+  animation: fadeIn 0.5s ease both;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.agent-card__result p {
+  font-size: 14px;
+  line-height: 1.55;
+  letter-spacing: -0.14px;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.agent-card__result p.blank {
+  height: 8px;
+}
+
+.agent-card__result::-webkit-scrollbar {
+  width: 4px;
+}
+
+.agent-card__result::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.agent-card__result::-webkit-scrollbar-thumb {
+  background: var(--hairline);
+  border-radius: 4px;
+}
+
+/* ─── Animations ─── */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes pulseBorder {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
